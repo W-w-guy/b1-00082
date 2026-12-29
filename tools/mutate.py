@@ -38,6 +38,7 @@ def main():
     data = json.load(open(os.path.join(ROOT, "data.json"), encoding="utf-8"))
     first_code = data[0]["code"]
     caught = missed = 0
+    invalid = 0
     for mid, rel, old, new, desc in MUT:
         tmp = tempfile.mkdtemp(prefix="b1_mut_")
         dst = os.path.join(tmp, "pkg")
@@ -47,8 +48,8 @@ def main():
         old2 = old % {"first_code": first_code} if "%(first_code)s" in old else old
         new2 = new % {"first_code": first_code} if "%(first_code)s" in new else new
         if old2 not in src:
+            invalid += 1
             print("[INVALID] %s 锚点没命中: %s" % (mid, rel), flush=True)
-            missed += 0
             continue
         src = src.replace(old2, new2, 1)
         open(p, "w", encoding="utf-8", newline="\n").write(src)
@@ -59,8 +60,9 @@ def main():
             print("[CAUGHT ] %s %s | %s | %d 条 FAIL: %s" % (mid, desc, rel, len(fails), fails[0][:110]), flush=True)
         else:
             print("[MISSED ] %s %s | rc=%s" % (mid, desc, rc), flush=True)
-    print("MUTATION 抓到 %d/%d（每条 CAUGHT = 故意改坏后 verify 正确地变红）" % (caught, len(MUT)), flush=True)
-    return 0 if caught == len(MUT) else 1
+    print("MUTATION 抓到 %d/%d（每条 [CAUGHT] = 故意改坏后 verify 正确地变红；看的是 MISSED 与 INVALID 是否为 0）" % (caught, len(MUT)), flush=True)
+    print("CAUGHT %d / MISSED %d / INVALID %d" % (caught, len(MUT) - caught - invalid, invalid), flush=True)
+    return 0 if (caught == len(MUT) and invalid == 0) else 1
 
 
 if __name__ == "__main__":

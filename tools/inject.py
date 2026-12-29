@@ -1,16 +1,24 @@
 # -*- coding: utf-8 -*-
-"""inject.py — 4 处注入：把交付物本身改坏，verify 必须变红（临时副本，不动交付树）
+"""inject.py — 5 处注入：把交付物本身改坏，verify 必须变红（临时副本，不动交付树）
 用法: python tools/inject.py
 """
 import os, sys, json, shutil, tempfile, subprocess
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
+def _crlf_bytes(d):
+    """字节级注入：把 README.md 直接写成 CRLF（不经文本层，避免 universal newlines 归一）"""
+    p = os.path.join(d, "README.md")
+    b = open(p, "rb").read().replace(b"\r\n", b"\n").replace(b"\n", b"\r\n")
+    open(p, "wb").write(b)
+
+
 INJ = [
     ("I01", "删掉 rubric.md", lambda d: os.remove(os.path.join(d, "rubric.md")), "V03/V22 必红"),
     ("I02", "data.json 删一个字段", lambda d: _drop_field(d), "V02 必红"),
     ("I03", "SOURCES.md 改一位 sha", lambda d: _tamper_sha(d), "V31 必红"),
     ("I04", "删掉 wireframes/wf_products.png", lambda d: os.remove(os.path.join(d, "wireframes", "wf_products.png")), "V05 必红"),
+    ("I05", "把 README.md 写成 CRLF 字节（BIN_INJECT）", _crlf_bytes, "V35(纯 LF) 必红"),
 ]
 
 
@@ -30,13 +38,32 @@ def _tamper_sha(d):
     open(p, "w", encoding="utf-8", newline="\n").write(s2)
 
 
+def _sigh(d):
+    import hashlib
+    out = {}
+    for root, dirs, files in os.walk(d):
+        dirs[:] = [x for x in dirs if x not in ("__pycache__", ".pytest_cache", "dist", ".git") and not x.startswith("_")]
+        for fn in files:
+            if fn.startswith("_") or fn == "SHA256SUMS":
+                continue
+            p = os.path.join(root, fn)
+            out[os.path.relpath(p, d)] = hashlib.sha256(open(p, "rb").read()).hexdigest()
+    return out
+
+
 def main():
     caught = 0
+    invalid = 0
     for iid, desc, fn, expect in INJ:
         tmp = tempfile.mkdtemp(prefix="b1_inj_")
         dst = os.path.join(tmp, "pkg")
         shutil.copytree(ROOT, dst, ignore=shutil.ignore_patterns("__pycache__", ".pytest_cache", "dist", "*.zip", "_*"))
+        h0 = _sigh(dst)
         fn(dst)
+        if _sigh(dst) == h0:
+            invalid += 1
+            print("[INVALID] %s %s 注入未改变任何字节" % (iid, desc), flush=True)
+            continue
         r = subprocess.run([sys.executable, os.path.join(dst, "tools", "verify.py")], cwd=dst,
                            capture_output=True, text=True, encoding="utf-8", timeout=300)
         fails = [l for l in r.stdout.splitlines() if l.startswith("[FAIL]")]
@@ -45,8 +72,9 @@ def main():
             print("[CAUGHT ] %s %s | %s | %d 条 FAIL" % (iid, desc, expect, len(fails)), flush=True)
         else:
             print("[MISSED ] %s %s | rc=%s" % (iid, desc, r.returncode), flush=True)
-    print("INJECT 抓到 %d/%d（每条 CAUGHT = 交付物改坏后 verify 正确地变红）" % (caught, len(INJ)), flush=True)
-    return 0 if caught == len(INJ) else 1
+    print("INJECT 抓到 %d/%d（每条 [CAUGHT] = 交付物改坏后 verify 正确地变红）" % (caught, len(INJ)), flush=True)
+    print("INJECT SUMMARY  抓到 %d/%d，未抓 %d，失效 %d" % (caught, len(INJ), len(INJ) - caught - invalid, invalid), flush=True)
+    return 0 if (caught == len(INJ) and invalid == 0) else 1
 
 
 if __name__ == "__main__":

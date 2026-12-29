@@ -118,6 +118,8 @@ def test_no_crlf_in_text_files():
     for root, dirs, files in os.walk(ROOT):
         dirs[:] = [d for d in dirs if d not in ("__pycache__", ".pytest_cache", "docs", "dist")]
         for fn in files:
+            if fn.startswith("_"):
+                continue
             if fn.endswith((".py", ".md", ".json", ".js", ".html", ".css", ".txt")):
                 b = open(os.path.join(root, fn), "rb").read()
                 assert b"\r\n" not in b, fn

@@ -5,7 +5,8 @@
 import os, re, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-SKIP_DIRS = {"__pycache__", ".pytest_cache", "dist", ".git", "docs"}
+import pack as _P  # 排除清单单一来源：目录过滤只定义在 pack.py
+SKIP_DIRS = _P.SKIP_DIRS | {"docs"}
 TEXT_EXT = {".py", ".md", ".json", ".js", ".html", ".css", ".txt", ".yml", ".yaml"}
 # 样例字符串用拼接，避免本文件自己被命中
 PHONE = re.compile(r"(?<!\d)1[3-9]\d{9}(?!\d)")

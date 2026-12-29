@@ -22,6 +22,7 @@
 | I02 | data.json 删 price_fen 字段 | V02 必红 |
 | I03 | SOURCES.md 改一位 sha256 | V31 必红 |
 | I04 | 删 wireframes/wf_products.png | V05 必红 |
+| I05 | 把 README.md 写成 CRLF 字节（BIN_INJECT） | V35 必红 |
 
 ## 判据有判别力（正向自证）
 

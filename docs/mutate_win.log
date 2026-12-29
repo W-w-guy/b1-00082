@@ -4,4 +4,5 @@
 [CAUGHT ] M04 下架不禁选 -> V16 必红 | reference/app.js | 1 条 FAIL: [FAIL] [AC2] V16 F06 下架禁选 按钮 disabled 且已停售 | soldout_rows=[['EV-9-104', False, '已停售']]
 [CAUGHT ] M05 手机号 11 位 -> 10 位 -> V17 必红 | reference/app.js | 2 条 FAIL: [FAIL] [AC2] V17 F07 表单校验 10 位手机号被拒 | formErr='' receipt_hidden=False
 [CAUGHT ] M06 改一个编号 -> V02/V31 必红 | data.json | 1 条 FAIL: [FAIL] [AC4] V31 sha256 与盘上文件逐位一致 | 不一致=['data.json']
-MUTATION 抓到 6/6（每条 CAUGHT = 故意改坏后 verify 正确地变红）
+MUTATION 抓到 6/6（每条 [CAUGHT] = 故意改坏后 verify 正确地变红；看的是 MISSED 与 INVALID 是否为 0）
+CAUGHT 6 / MISSED 0 / INVALID 0

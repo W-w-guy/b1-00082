@@ -14,7 +14,7 @@
 | `metadata.json` | 场景 / 题型 / 难度 / 题号 / 选题 / 关键词 |
 | `SOURCES.md` | 素材来源与授权（覆盖训练并允许改写），逐文件 sha256 |
 | `BUILD.md` | 构建说明（无构建步骤） |
-| `tools/` | verify.py（34 条断言）/ gen.py / mutate.py / inject.py / make_zip.py |
+| `tools/` | verify.py（35 条断言）/ gen.py / mutate.py / inject.py / make_zip.py |
 | `tests/` | pytest 单元测试 |
 | `docs/` | ACCEPTANCE.md / VERIFICATION_MATRIX.md / DATA_PROVENANCE.md / 双平台日志 |
 
@@ -23,7 +23,7 @@
 ```
 cd b1_00082
 python tools/gen.py                 # 从 spec.json 重新生成 data.json 与 reference/i18n.js（幂等）
-python tools/verify.py              # 34 条断言（带 [ACn] 锚点）
+python tools/verify.py              # 35 条断言（带 [ACn] 锚点）
 python -m pytest tests -q           # pytest 单元测试
 ```
 
