@@ -1,0 +1,194 @@
+[
+ {
+  "code": "EV-9-101",
+  "name": "交流慢充 标准版 7kW",
+  "f1": "交流慢充",
+  "f2": "7kW",
+  "price_fen": 800,
+  "on_sale": true
+ },
+ {
+  "code": "EV-9-102",
+  "name": "交流慢充 增强版 21kW",
+  "f1": "交流慢充",
+  "f2": "21kW",
+  "price_fen": 9113,
+  "on_sale": true
+ },
+ {
+  "code": "EV-9-103",
+  "name": "交流慢充 液冷版 60kW",
+  "f1": "交流慢充",
+  "f2": "60kW",
+  "price_fen": 8426,
+  "on_sale": true
+ },
+ {
+  "code": "EV-9-104",
+  "name": "交流慢充 标准版 120kW",
+  "f1": "交流慢充",
+  "f2": "120kW",
+  "price_fen": 7739,
+  "on_sale": false
+ },
+ {
+  "code": "EV-9-105",
+  "name": "直流快充 增强版 7kW",
+  "f1": "直流快充",
+  "f2": "7kW",
+  "price_fen": 7052,
+  "on_sale": true
+ },
+ {
+  "code": "EV-9-106",
+  "name": "直流快充 液冷版 21kW",
+  "f1": "直流快充",
+  "f2": "21kW",
+  "price_fen": 6365,
+  "on_sale": true
+ },
+ {
+  "code": "EV-9-107",
+  "name": "直流快充 标准版 60kW",
+  "f1": "直流快充",
+  "f2": "60kW",
+  "price_fen": 5678,
+  "on_sale": true
+ },
+ {
+  "code": "EV-9-108",
+  "name": "直流快充 增强版 120kW",
+  "f1": "直流快充",
+  "f2": "120kW",
+  "price_fen": 4900,
+  "on_sale": true
+ },
+ {
+  "code": "EV-9-109",
+  "name": "直流快充 液冷版 240kW",
+  "f1": "直流快充",
+  "f2": "240kW",
+  "price_fen": 4213,
+  "on_sale": true
+ },
+ {
+  "code": "EV-9-110",
+  "name": "一体式 标准版 7kW",
+  "f1": "一体式",
+  "f2": "7kW",
+  "price_fen": 3526,
+  "on_sale": true
+ },
+ {
+  "code": "EV-9-111",
+  "name": "一体式 增强版 21kW",
+  "f1": "一体式",
+  "f2": "21kW",
+  "price_fen": 2839,
+  "on_sale": true
+ },
+ {
+  "code": "EV-9-112",
+  "name": "一体式 液冷版 60kW",
+  "f1": "一体式",
+  "f2": "60kW",
+  "price_fen": 2152,
+  "on_sale": false
+ },
+ {
+  "code": "EV-9-113",
+  "name": "一体式 标准版 120kW",
+  "f1": "一体式",
+  "f2": "120kW",
+  "price_fen": 1465,
+  "on_sale": true
+ },
+ {
+  "code": "EV-9-114",
+  "name": "一体式 增强版 240kW",
+  "f1": "一体式",
+  "f2": "240kW",
+  "price_fen": 9778,
+  "on_sale": true
+ },
+ {
+  "code": "EV-9-115",
+  "name": "分体式 液冷版 21kW",
+  "f1": "分体式",
+  "f2": "21kW",
+  "price_fen": 9000,
+  "on_sale": true
+ },
+ {
+  "code": "EV-9-116",
+  "name": "分体式 标准版 60kW",
+  "f1": "分体式",
+  "f2": "60kW",
+  "price_fen": 8313,
+  "on_sale": true
+ },
+ {
+  "code": "EV-9-117",
+  "name": "分体式 增强版 120kW",
+  "f1": "分体式",
+  "f2": "120kW",
+  "price_fen": 7626,
+  "on_sale": true
+ },
+ {
+  "code": "EV-9-118",
+  "name": "分体式 液冷版 240kW",
+  "f1": "分体式",
+  "f2": "240kW",
+  "price_fen": 6939,
+  "on_sale": true
+ },
+ {
+  "code": "EV-9-119",
+  "name": "交流慢充 标准版 7kW",
+  "f1": "交流慢充",
+  "f2": "7kW",
+  "price_fen": 6252,
+  "on_sale": true
+ },
+ {
+  "code": "EV-9-120",
+  "name": "交流慢充 增强版 21kW",
+  "f1": "交流慢充",
+  "f2": "21kW",
+  "price_fen": 5565,
+  "on_sale": false
+ },
+ {
+  "code": "EV-9-121",
+  "name": "交流慢充 液冷版 60kW",
+  "f1": "交流慢充",
+  "f2": "60kW",
+  "price_fen": 4878,
+  "on_sale": true
+ },
+ {
+  "code": "EV-9-122",
+  "name": "交流慢充 标准版 120kW",
+  "f1": "交流慢充",
+  "f2": "120kW",
+  "price_fen": 4100,
+  "on_sale": true
+ },
+ {
+  "code": "EV-9-123",
+  "name": "直流快充 增强版 7kW",
+  "f1": "直流快充",
+  "f2": "7kW",
+  "price_fen": 3413,
+  "on_sale": true
+ },
+ {
+  "code": "EV-9-124",
+  "name": "直流快充 液冷版 21kW",
+  "f1": "直流快充",
+  "f2": "21kW",
+  "price_fen": 2726,
+  "on_sale": true
+ }
+]

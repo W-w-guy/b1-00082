@@ -1,0 +1,82 @@
+{
+ "code": "00082",
+ "diff": "hard",
+ "price": 8112,
+ "ref": 10400,
+ "prefix": "EV-9-",
+ "unit": 1,
+ "industry": "新能源汽车充电设备",
+ "company": "快充新能源装备有限公司",
+ "company_en": "Kuaichong EV Charging Equipment Co., Ltd.",
+ "dim1_key": "charger_type",
+ "dim1_zh": "充电类型",
+ "dim1_en": "Charger Type",
+ "dim1": [
+  [
+   "交流慢充",
+   "AC Slow"
+  ],
+  [
+   "直流快充",
+   "DC Fast"
+  ],
+  [
+   "一体式",
+   "Single Unit"
+  ],
+  [
+   "分体式",
+   "Split Unit"
+  ]
+ ],
+ "dim2_key": "power",
+ "dim2_zh": "功率档",
+ "dim2_en": "Power Tier",
+ "dim2": [
+  [
+   "7kW",
+   "7 kW"
+  ],
+  [
+   "21kW",
+   "21 kW"
+  ],
+  [
+   "60kW",
+   "60 kW"
+  ],
+  [
+   "120kW",
+   "120 kW"
+  ],
+  [
+   "240kW",
+   "240 kW"
+  ]
+ ],
+ "nouns": [
+  [
+   "标准版",
+   "Standard"
+  ],
+  [
+   "增强版",
+   "Enhanced"
+  ],
+  [
+   "液冷版",
+   "Liquid-cooled"
+  ]
+ ],
+ "topic": "一家新能源汽车充电设备企业的官网——参数表、充电类型（4 类：交流慢充/直流快充/一体式/分体式）与功率档（5 档：7~240 kW）筛选、中英双语与询价表单。",
+ "topic_en": "An EV charging equipment maker website: spec table, charger type (AC slow/DC fast/single unit/split unit) and power tier (7-240 kW) filters, bilingual UI and an inquiry form.",
+ "keywords": [
+  "充电桩",
+  "交流慢充",
+  "直流快充",
+  "分体式充电堆",
+  "液冷充电",
+  "充电模块"
+ ],
+ "pid": "8361"
+}
