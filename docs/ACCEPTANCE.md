@@ -20,10 +20,10 @@ AC2 原文：参考成品能在干净环境启动运行，与原始需求逐条�
 复核命令：python tools/verify.py    # 35 条断言，逐条 [ACn] 锚点
 实际输出原文：
 [PASS] [AC2] V06 全新目录 http=200 并渲染出表格 | http=200 rows=8 fresh_dir=yes
-[PASS] [AC2] V07 外网请求数 = 0 | requests=5 hosts=['127.0.0.1:50104'] external=0
+[PASS] [AC2] V07 外网请求数 = 0 | requests=5 hosts=['127.0.0.1:54287'] external=0
 [PASS] [AC2] V08 console 报错数 = 0 | console_errors=0
 [PASS] [AC2] V09 375px 无横向滚动 | scrollWidth=375 <= 375
-[PASS] [AC2] V10 首屏可交互 ≤ 2000 ms | interactive_ms=399
+[PASS] [AC2] V10 首屏可交互 ≤ 2000 ms | interactive_ms=338
 [PASS] [AC2] V21 F11 焦点顺序 Tab 前 5 站 | tab=['skip', 'navHome', 'navProducts', 'navInquiry', 'langBtn']
 [PASS] [AC2] V11 F01 两维筛选 行数=匹配数 | f1=一体式→5行(期望5) count='共 5 条（全部 24 条）' | f1+f2=120kW→1行(期望1)
 [PASS] [AC2] V12 F02 排序 首行=最小/最大价格 | price_asc首行=8.00(期望8.00) price_desc首行=97.78(期望97.78)
